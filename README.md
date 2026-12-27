@@ -163,7 +163,7 @@ FinGuard-AI/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/choudharyanushka2323-sudo/FinGuard-AI
 cd FinGuard-AI
 ```
 
