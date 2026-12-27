@@ -277,3 +277,11 @@ Documentation and GitHub preparation are in progress.
 ---
 
 **FinGuard AI — Exploring Machine Learning for Financial Fraud Detection.**
+
+## Live Deployment
+
+- **Frontend Dashboard:** https://finguard-ai-1-oqf4.onrender.com
+- **Backend API:** https://finguard-ai-1w8h.onrender.com
+- **API Documentation:** https://finguard-ai-1w8h.onrender.com/docs
+- **Health Check:** https://finguard-ai-1w8h.onrender.com/health
+
