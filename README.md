@@ -49,7 +49,7 @@ Raw and processed datasets are excluded from this GitHub repository because of t
 
 ## Machine Learning Approach
 
-The project explores multiple machine learning experiments and uses Logistic Regression as the final pre-transaction prediction model.
+The project explores multiple machine learning experiments and uses a Random Forest as the final pre-transaction model, with Logistic Regression as the baseline.
 
 ### Feature Engineering
 
@@ -66,7 +66,7 @@ The model uses 10 pre-transaction features:
 - PAYMENT indicator
 - TRANSFER indicator
 
-Numerical features are scaled, while transaction-type indicators are passed through.
+The Random Forest uses unscaled features. It is trained on all fraud cases and a sample of legitimate transactions from the earlier time steps.
 
 ### Decision Threshold Optimization
 
@@ -74,7 +74,7 @@ Instead of relying on the default classification threshold, the project uses a b
 
 - Cost of a missed fraudulent transaction: ₹1,000,000
 - Cost of a false fraud alert: ₹100
-- Selected decision threshold: 0.0094
+- Selected decision threshold: 0.66 (chosen on chronological validation data)
 
 This approach prioritizes detecting fraudulent transactions while accounting for the financial impact of classification errors.
 
@@ -84,17 +84,17 @@ Final test-set results at the selected threshold:
 
 | Metric | Result |
 |---|---:|
-| True Positives | 1,652 |
-| True Negatives | 66,207 |
-| False Positives | 55,719 |
-| False Negatives | 2 |
-| Precision | 0.0288 |
-| Recall | 0.9988 |
-| F1 Score | 0.0560 |
-| PR-AUC | 0.2972 |
-| Business Cost | ₹7,571,900 |
+| True Positives | 1,654 |
+| True Negatives | 117,605 |
+| False Positives | 4,321 |
+| False Negatives | 0 |
+| Precision | 0.2768 |
+| Recall | 1.0000 |
+| F1 Score | 0.4336 |
+| PR-AUC | 0.9321 |
+| Business Cost | ₹432,100 |
 
-**Important:** The model achieves very high recall but produces a substantial number of false positives. This demonstrates the trade-off between fraud detection and unnecessary transaction alerts. Further optimization is required before any real-world deployment.
+**Important:** PaySim is simulated data, so 100% recall should not be expected on real transactions. Most alerts are still false positives. This demonstrates the trade-off between fraud detection and unnecessary transaction alerts. Further optimization is required before any real-world deployment.
 
 ## System Architecture
 
@@ -115,7 +115,7 @@ Final test-set results at the selected threshold:
      Prediction Pipeline
                |
                v
-     Logistic Regression
+     Random Forest
                |
                v
      Fraud Probability
@@ -139,7 +139,7 @@ FinGuard-AI/
 │   └── vite.config.js
 │
 ├── models/
-│   └── logistic_regression_pretransaction.joblib
+│   └── random_forest_validation.joblib
 │
 ├── notebooks/
 │

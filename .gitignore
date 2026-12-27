@@ -10,6 +10,7 @@ data/
 # Model artifacts
 models/*
 !models/logistic_regression_pretransaction.joblib
+!models/random_forest_validation.joblib
 
 # React
 frontend/node_modules/

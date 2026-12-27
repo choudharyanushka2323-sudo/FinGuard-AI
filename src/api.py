@@ -109,8 +109,8 @@ def health_check():
 
     return {
         "status": "healthy",
-        "model": "Logistic Regression",
-        "threshold": 0.0094
+        "model": "Random Forest",
+        "threshold": 0.66
     }
 
 

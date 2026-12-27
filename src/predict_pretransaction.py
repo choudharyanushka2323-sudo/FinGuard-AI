@@ -15,10 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = (
     BASE_DIR
     / "models"
-    / "logistic_regression_pretransaction.joblib"
+    / "random_forest_validation.joblib"
 )
 
-THRESHOLD = 0.0094
+THRESHOLD = 0.66
 
 TRANSACTION_TYPES = [
     "CASH_IN",
@@ -41,17 +41,14 @@ def load_model():
             f"Model file not found: {MODEL_PATH}"
         )
 
-    saved = joblib.load(MODEL_PATH)
-
-    model = saved["model"]
-    scaler = saved["scaler"]
+    model = joblib.load(MODEL_PATH)
 
     if model.n_features_in_ != 10:
         raise ValueError(
             "Expected a model trained with 10 features."
         )
 
-    return model, scaler
+    return model
 
 
 # ==========================================
@@ -155,7 +152,7 @@ def predict_transaction(
     transaction_type
 ):
 
-    model, scaler = load_model()
+    model = load_model()
 
     features = build_features(
         step=step,
@@ -163,12 +160,6 @@ def predict_transaction(
         oldbalance_org=oldbalance_org,
         oldbalance_dest=oldbalance_dest,
         transaction_type=transaction_type
-    )
-
-    # Scale first five numerical features only
-
-    features[:, :5] = scaler.transform(
-        features[:, :5]
     )
 
     # Calculate fraud probability

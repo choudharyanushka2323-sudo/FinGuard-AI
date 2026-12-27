@@ -12,7 +12,7 @@ def fake_predict_transaction(**kwargs):
         "prediction": "FRAUD",
         "fraud_probability": 0.7395,
         "fraud_probability_percent": 73.95,
-        "threshold": 0.0094,
+        "threshold": 0.66,
         "transaction_type": kwargs["transaction_type"]
     }
 
