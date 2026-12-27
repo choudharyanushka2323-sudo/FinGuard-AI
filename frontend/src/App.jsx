@@ -149,7 +149,7 @@ function App() {
               <span>ML MODEL</span>
               <span className="stat-icon blue">◈</span>
             </div>
-            <h3>Logistic Regression</h3>
+            <h3>Random Forest</h3>
             <p>Pre-transaction classifier</p>
           </div>
 
@@ -158,7 +158,7 @@ function App() {
               <span>DECISION THRESHOLD</span>
               <span className="stat-icon purple">⌁</span>
             </div>
-            <h3>0.94%</h3>
+            <h3>66%</h3>
             <p>Fraud probability threshold</p>
           </div>
 
@@ -167,7 +167,7 @@ function App() {
               <span>TEST RECALL</span>
               <span className="stat-icon green">✓</span>
             </div>
-            <h3>99.88%</h3>
+            <h3>100%</h3>
             <p>Held-out test evaluation</p>
           </div>
 
@@ -428,7 +428,7 @@ function App() {
           <div>
             <h3>About this model</h3>
             <p>
-              FinGuard AI uses a Logistic Regression model trained on
+              FinGuard AI uses a Random Forest model trained on
               pre-transaction features from the PaySim dataset. Its high
               recall comes with a substantial false-positive rate, so
               predictions should be reviewed rather than treated as
