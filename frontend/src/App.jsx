@@ -176,7 +176,7 @@ function App() {
               <span>TEST PR-AUC</span>
               <span className="stat-icon orange">⌁</span>
             </div>
-            <h3>0.2972</h3>
+            <h3>0.9321</h3>
             <p>Precision-recall performance</p>
           </div>
         </section>
